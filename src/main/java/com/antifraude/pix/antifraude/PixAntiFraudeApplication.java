@@ -1,4 +1,4 @@
-package com.antifraude.pix.antifraude.api;
+package com.antifraude.pix.antifraude;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

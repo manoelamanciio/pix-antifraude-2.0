@@ -1,4 +1,4 @@
-package com.antifraude.pix.antifraude.api.dto;
+package com.antifraude.pix.antifraude.dto;
 
 public class DadosRequisicaoPix {
 

@@ -1,5 +1,7 @@
-package com.antifraude.pix.antifraude.api.service;
+package com.antifraude.pix.antifraude.repository;
 
-public class UsuarioRepository {
+import com.antifraude.pix.antifraude.model.Usuario;
+import org.springframework.data.jpa.repository.JpaRepository;
 
+public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 }

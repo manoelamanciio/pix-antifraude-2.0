@@ -72,5 +72,9 @@ public class PixTransactionService {
         return contatoEstaNosFavoritos(pagador.getId(),destinatario.getId());
     }
 
+    public boolean destinatarioFavoritouPagador(Usuario pagador, Usuario destinatario){
+        return contatoEstaNosFavoritos(destinatario.getId(), pagador.getId());
+    }
+
 
 }

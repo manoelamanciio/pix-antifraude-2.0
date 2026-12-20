@@ -6,6 +6,9 @@ import lombok.Setter;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Getter
 @Setter
 @AllArgsConstructor
@@ -23,7 +26,14 @@ public class Usuario {
     @Column(nullable = false,unique = true)
     private String email;
 
-    @Column(nullable = false, unique = true)
-    private String chavePix;
+    @OneToMany(
+            mappedBy = "usuario",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<ChavePix> chavesPix = new ArrayList<>();
+
+    @Column(nullable = false)
+    private boolean ativo = true;
 
 }

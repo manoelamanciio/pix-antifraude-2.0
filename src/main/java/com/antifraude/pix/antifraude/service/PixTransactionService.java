@@ -33,7 +33,7 @@ public class PixTransactionService {
         return usuario;
     }
 
-    public Usuario buscarUsuarioInativo(Long id) {
+    public Usuario buscarUsuarioAtivo(Long id) {
         Usuario usuario = buscarUsuario(id);
 
         if (!usuarioEstaAtivo(usuario)) {

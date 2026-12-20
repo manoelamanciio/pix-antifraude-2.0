@@ -2,6 +2,7 @@ package com.antifraude.pix.antifraude.service;
 
 
 import com.antifraude.pix.antifraude.model.Usuario;
+import com.antifraude.pix.antifraude.repository.ChavePixRepository;
 import com.antifraude.pix.antifraude.repository.ContatoFavoritoRepository;
 import com.antifraude.pix.antifraude.repository.PixTransactionRepository;
 import com.antifraude.pix.antifraude.repository.UsuarioRepository;
@@ -23,6 +24,7 @@ public class PixTransactionService {
     }
 
     public boolean usuarioEstaAtivo(Usuario usuario) {
+
         return usuario.isAtivo();
     }
 
@@ -43,4 +45,17 @@ public class PixTransactionService {
         return usuario;
 
     }
+
+    public Usuario buscarDestinatarioPorChave(String chave) {
+        Usuario usuario = usuarioRepository.findByChavesPix_Chave(chave)
+                .orElseThrow(() -> new RuntimeException("chave PIX não encontrada"));
+
+        if (!usuarioEstaAtivo(usuario)) {
+            throw new RuntimeException("Usuário inativo");
+        }
+
+        return usuario;
+
+    }
+
 }

@@ -63,4 +63,9 @@ public class PixTransactionService {
                 .existsByUsuario_IdAndContatoFavorito_Id(usuarioId,contatoId);
     }
 
+    public boolean ambosEstosNosFavoritos(Usuario pagador, Usuario destinatario){
+        return contatoEstaNosFavoritos(pagador.getId(), destinatario.getId())
+                && contatoEstaNosFavoritos(destinatario.getId(), pagador.getId());
+    }
+
 }

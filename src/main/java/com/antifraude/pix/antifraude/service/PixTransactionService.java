@@ -1,6 +1,7 @@
 package com.antifraude.pix.antifraude.service;
 
 
+import com.antifraude.pix.antifraude.model.ContatoFavorito;
 import com.antifraude.pix.antifraude.model.Usuario;
 import com.antifraude.pix.antifraude.repository.ChavePixRepository;
 import com.antifraude.pix.antifraude.repository.ContatoFavoritoRepository;
@@ -51,11 +52,15 @@ public class PixTransactionService {
                 .orElseThrow(() -> new RuntimeException("chave PIX não encontrada"));
 
         if (!usuarioEstaAtivo(usuario)) {
-            throw new RuntimeException("Usuário inativo");
+            throw new RuntimeException("Destinatário inativo");
         }
 
         return usuario;
+    }
 
+    public boolean contatoEstaNosFavoritos(Long usuarioId, Long contatoId){
+        return contatoFavoritoRepository
+                .existsByUsuario_IdAndContatoFavorito_Id(usuarioId,contatoId);
     }
 
 }
